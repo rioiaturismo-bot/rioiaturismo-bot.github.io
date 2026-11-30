@@ -185,7 +185,7 @@ footer.site img{height:30px; width:auto; display:block}
 @media (max-width:980px){.xps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.xps{grid-template-columns:minmax(0,1fr)}}
 </style>
-</head>
+<script src="/ref.js"></script></head>
 <body>
 
 <header class="top">
@@ -325,7 +325,7 @@ footer.site img{height:30px; width:auto; display:block}
 
 <script>
 const PHONE = "5521973236999";
-const REF = "📍 SITE";
+const REF = "📍 " + ((window.rioiaRef && rioiaRef()) || "SITE");
 const ICONS = {
   home:'<path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
   car:'<path d="M5 16h14M6 16l1.5-6h9L18 16M5 16v3h2v-3m10 0v3h2v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="8" cy="13.5" r="1" fill="currentColor"/><circle cx="16" cy="13.5" r="1" fill="currentColor"/>',
@@ -342,6 +342,7 @@ const XP = [
   {k:"rocinha", c:"tours", p:250, v:"2026-12-25", img:"p/rocinha/img/atardecer.jpg", exact:true},
   {k:"ilha-grande", c:"trips", p:250, v:"2026-12-25", img:"p/ilha-grande/img/grupo.jpg"},
   {k:"barco", c:"boat", p:null, img:"p/barco/img/i1975.jpg"},
+  {k:"lanchas-buzios", c:"boat", p:null, img:"p/lanchas-buzios/img/mb-04.webp"},
   {k:"samba", c:"night", p:190, v:"2026-12-25", img:"p/samba/img/quadra.jpg"}
 ];
 let xpFilter = "all";
@@ -357,7 +358,7 @@ pt:{
  xp_wa_p:"Não achou o que procura ou quer montar um plano completo? Fale direto com a gente.",xp_wa:"Prefiro falar no WhatsApp",
  xp_from:"A partir de",xp_pp:"por pessoa",xp_until:"Valor de baixa temporada até",xp_ask:"Valor sob consulta",xp_see:"Ver detalhes e reservar →",xp_seeopt:"Ver opções →",
  xp_f:{all:"Todas",tours:"Passeios no Rio",trips:"Fora do Rio",boat:"Barcos e iates",night:"Noite"},
- xp_n:{"un-dia-en-rio":"Um dia no Rio",tijuca:"Floresta da Tijuca e cachoeiras",rocinha:"Tour pela comunidade da Rocinha","ilha-grande":"Angra dos Reis e Ilha Grande",barco:"Barco ou iate na Baía de Guanabara",samba:"Noite de escola de samba"},
+ xp_n:{"un-dia-en-rio":"Um dia no Rio",tijuca:"Floresta da Tijuca e cachoeiras",rocinha:"Tour pela comunidade da Rocinha","ilha-grande":"Angra dos Reis e Ilha Grande",barco:"Barco ou iate na Baía de Guanabara","lanchas-buzios":"Lancha privativa em Búzios",samba:"Noite de escola de samba"},
  nav_services:"Serviços",nav_how:"Como funciona",nav_about:"Quem somos",nav_faq:"Dúvidas",
  cta_short:"Fale conosco",cta:"Fale conosco no WhatsApp",
  motto:"Soluções, não problemas.",
@@ -416,7 +417,7 @@ es:{
  xp_wa_p:"¿No encontrás lo que buscás o querés armar un plan completo? Hablá directo con nosotros.",xp_wa:"Prefiero hablar por WhatsApp",
  xp_from:"Desde",xp_pp:"por persona",xp_until:"Valor de temporada baja hasta el",xp_ask:"Valor a consultar",xp_see:"Ver detalles y reservar →",xp_seeopt:"Ver opciones →",
  xp_f:{all:"Todas",tours:"Paseos en Río",trips:"Fuera de Río",boat:"Barcos y yates",night:"Noche"},
- xp_n:{"un-dia-en-rio":"Un día en Río",tijuca:"Floresta da Tijuca y cascadas",rocinha:"Tour por la comunidad de la Rocinha","ilha-grande":"Angra dos Reis e Ilha Grande",barco:"Barco o yate por la Bahía de Guanabara",samba:"Noche de escola de samba"},
+ xp_n:{"un-dia-en-rio":"Un día en Río",tijuca:"Floresta da Tijuca y cascadas",rocinha:"Tour por la comunidad de la Rocinha","ilha-grande":"Angra dos Reis e Ilha Grande",barco:"Barco o yate por la Bahía de Guanabara","lanchas-buzios":"Lancha privada en Búzios",samba:"Noche de escola de samba"},
  nav_services:"Servicios",nav_how:"Cómo funciona",nav_about:"Quiénes somos",nav_faq:"Preguntas",
  cta_short:"Escribinos",cta:"Escribinos por WhatsApp",
  motto:"Soluciones, no problemas.",
@@ -475,7 +476,7 @@ en:{
  xp_wa_p:"Can't find what you're looking for, or want a full plan? Talk to us directly.",xp_wa:"I'd rather talk on WhatsApp",
  xp_from:"From",xp_pp:"per person",xp_until:"Low-season price until",xp_ask:"Price on request",xp_see:"See details & book →",xp_seeopt:"See options →",
  xp_f:{all:"All",tours:"Tours in Rio",trips:"Day trips",boat:"Boats & yachts",night:"Nightlife"},
- xp_n:{"un-dia-en-rio":"A day in Rio",tijuca:"Tijuca Forest & waterfalls",rocinha:"Rocinha community tour","ilha-grande":"Angra dos Reis & Ilha Grande",barco:"Boat or yacht on Guanabara Bay",samba:"Samba school night"},
+ xp_n:{"un-dia-en-rio":"A day in Rio",tijuca:"Tijuca Forest & waterfalls",rocinha:"Rocinha community tour","ilha-grande":"Angra dos Reis & Ilha Grande",barco:"Boat or yacht on Guanabara Bay","lanchas-buzios":"Private boat in Búzios",samba:"Samba school night"},
  nav_services:"Services",nav_how:"How it works",nav_about:"About us",nav_faq:"FAQ",
  cta_short:"Message us",cta:"Message us on WhatsApp",
  motto:"Solutions, not problems.",
