@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Atardecer en yate · Rio IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: festivo pero prolijo, propuesta de agencia que da ganas de reservar
+   IDEA: un ticket de embarque de una tarde en el mar
+   PICTURE: el yate Geri Baile en la marina, grande, sobre azul marino
+   COLOUR and TYPE: marca Rio IA: marino #0D1B2A, turquesa #00B4A6, amarillo atardecer #F4B400; Montserrat
+   LAYOUT: portada con foto, video, recorrido con horas, qué incluye, dos opciones lado a lado, condiciones, WhatsApp */
+:root{color-scheme:light;--navy:#0D1B2A;--tq:#00B4A6;--tq2:#4DD0C8;--sun:#F4B400;--bg:#F5F5F5;--ink:#0D1B2A;--mut:#4a5a6a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
+img,video{display:block;max-width:100%}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,4vw,38px);font-weight:800;margin-bottom:18px}
+.band{padding:clamp(36px,5vw,72px) max(5vw,18px)}
+.wrap{max-width:1140px;margin:0 auto}
+.hero{background:var(--navy);color:#fff;padding-bottom:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:clamp(20px,4vw,40px)}
+.top img{width:120px}
+.top span{font-size:13px;color:var(--tq2);font-weight:600;text-align:right}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px);align-items:end}
+.hero h1{font-size:clamp(34px,5.4vw,58px);font-weight:800}
+.hero p.lead{font-size:18px;color:#d6e2ea;margin:16px 0 22px;max-width:30em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:clamp(24px,4vw,48px)}
+.chips b{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:7px 13px;border-radius:99px;font-size:14px;font-weight:600;white-space:nowrap}
+.chips b.sun{background:var(--sun);color:var(--navy);border-color:var(--sun)}
+.hero .ph{border-radius:22px 22px 0 0;overflow:hidden;aspect-ratio:3/2}
+.hero .ph img{width:100%;height:100%;object-fit:cover}
+.vgrid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.vgrid .side{width:100%;border-radius:20px;aspect-ratio:3/4;object-fit:cover;box-shadow:0 18px 40px rgba(13,27,42,.25)}
+.vgrid p{font-size:17px;color:var(--mut);max-width:34em}
+.route{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:0}
+.route li{display:grid;grid-template-columns:78px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid #d9e0e6}
+.route time{font-weight:800;font-size:20px;color:var(--tq);white-space:nowrap}
+.route li.sun time{color:#c98f00}
+.route strong{display:block}
+.route span{color:var(--mut);font-size:15px}
+.inc{background:#fff}
+.igrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.it{padding:20px;border-radius:16px;background:var(--bg)}
+.it h3{font-size:17px;font-weight:700;margin-bottom:6px}
+.it p{margin:0;color:var(--mut);font-size:15px}
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.gal figure{margin:0;flex:0 0 min(78vw,340px);scroll-snap-align:start}
+.gal img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px}
+.gal figcaption{font-size:14px;color:var(--mut);margin-top:6px}
+.gnav{display:flex;gap:8px;margin-top:12px}
+.gnav button{width:44px;height:44px;border-radius:50%;border:1px solid #c9d3dc;background:#fff;font-size:20px;cursor:pointer;color:var(--navy)}
+.gnav button:focus-visible,.wa:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.opts{background:var(--navy);color:#fff}
+.opts h2{color:#fff}
+.ogrid{display:grid;max-width:620px;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:8px}
+.op{background:#fff;color:var(--ink);border-radius:22px;padding:clamp(22px,3vw,32px);display:flex;flex-direction:column}
+.op.star{box-shadow:0 0 0 3px var(--sun)}
+.tag{align-self:flex-start;font-size:13px;font-weight:700;padding:5px 11px;border-radius:99px;background:#e6f7f5;color:#007d73;margin-bottom:12px}
+.op.star .tag{background:#fff4d1;color:#8a6200}
+.op h3{font-size:24px;font-weight:800;margin-bottom:12px}
+.op ul{margin:0 0 20px;padding-left:20px;color:var(--mut);font-size:15px}
+.op ul li{margin:4px 0}
+.op ul li.plus{color:var(--ink);font-weight:700}
+.prices{margin-top:auto;display:grid;gap:10px}
+.pr{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 16px;border-radius:12px;background:var(--bg)}
+.pr span{font-size:15px}
+.pr b{font-size:clamp(22px,3vw,28px);font-weight:800;white-space:nowrap}
+.pr small{display:block;font-size:13px;color:var(--mut);font-weight:500;text-align:right}
+.note{color:#c9d6e0;font-size:14px;margin-top:18px}
+.cond ul{margin:0;padding-left:20px;color:var(--mut);max-width:46em}
+.cond li{margin:6px 0}
+.cta{background:var(--tq);color:var(--navy);text-align:center}
+.cta h2{margin-bottom:10px}
+.wa{display:inline-flex;align-items:center;gap:10px;margin-top:14px;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;padding:15px 26px;border-radius:99px;font-size:17px;min-height:44px}
+.foot{background:var(--navy);color:#c9d6e0;text-align:center;font-size:14px}
+.foot img{width:96px;margin:0 auto 10px}
+.foot strong{color:#fff;display:block;font-size:17px}
+@media(max-width:760px){.hgrid,.vgrid{grid-template-columns:minmax(0,1fr)}.vgrid .side{max-width:340px;margin:0 auto}}
+@media(prefers-reduced-motion:no-preference){.hero .ph img{animation:drift 14s ease-in-out infinite alternate}@keyframes drift{from{transform:scale(1)}to{transform:scale(1.06)}}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <div class="top"><img src="logo.png" alt="Rio IA"><span>Propuesta para tu grupo</span></div>
+    <div class="hgrid">
+      <div>
+        <h1>Una tarde en yate por la bahía de Río, con el atardecer frente al Pan de Azúcar</h1>
+        <p class="lead">Cinco horas a bordo del Geri Baile, un yate con flybridge y lugar de sobra para el grupo, con churrasco hecho en el barco, open bar, caipirinhas preparadas al momento y la mejor vista de la ciudad.</p>
+        <div class="chips"><b class="sun">Viernes 8 de enero</b><b>14:00 a 19:00</b><b>Marina da Glória</b><b>Capacidad para 35 personas</b></div>
+      </div>
+      <div class="ph"><img src="hero.jpg" alt="El yate Geri Baile amarrado en la marina"></div>
+    </div>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap vgrid">
+    <img class="side" src="flybridge.jpg" alt="Flybridge del yate con vista a la ciudad">
+    <div>
+      <h2>El yate</h2>
+      <p>El Geri Baile es un yate grande, con capacidad para 35 personas: el grupo va cómodo y con espacio para moverse. Tiene un flybridge arriba (el piso superior, con la mejor vista de la bahía), una proa enorme con solarium para tirarse al sol, popa amplia para el churrasco y la fiesta, y va con marinero.</p>
+      <ul class="route" aria-label="Recorrido">
+        <li><time>14:00</time><div><strong>Embarque en la Marina da Glória</strong><span>Los esperamos en el muelle; salimos apenas está todo el grupo.</span></div></li>
+        <li><time>14:30</time><div><strong>Enseada de Botafogo</strong><span>La postal de Río desde el agua: el Cristo, el Pan de Azúcar y la playa de Botafogo.</span></div></li>
+        <li><time>15:30</time><div><strong>Urca y Pan de Azúcar</strong><span>Navegamos al pie del morro; arranca el churrasco y la fiesta.</span></div></li>
+        <li class="sun"><time>18:40</time><div><strong>Atardecer frente al Pan de Azúcar</strong><span>En enero el sol se pone sobre esa hora: el momento más lindo del paseo.</span></div></li>
+        <li><time>19:00</time><div><strong>Regreso a la Marina da Glória</strong><span>Los horarios intermedios son aproximados y dependen del mar.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band inc">
+  <div class="wrap">
+    <h2>Qué incluye</h2>
+    <div class="igrid">
+      <div class="it"><h3>Yate privado por 5 horas</h3><p>Solo para tu grupo, con marinero y combustible del recorrido.</p></div>
+      <div class="it"><h3>Churrasco a bordo</h3><p>El marinero hace el asado a bordo durante el paseo.</p></div>
+      <div class="it"><h3>Open food</h3><p>Carnes, chorizo, pan y picadas para toda la tarde.</p></div>
+      <div class="it"><h3>Open bar</h3><p>Cerveza bien fría, gaseosas, agua y jugos, con hielo de sobra.</p></div>
+      <div class="it"><h3>Bartender de caipirinhas</h3><p>Caipirinhas preparadas al momento durante todo el paseo.</p></div>
+      <div class="it"><h3>Limpieza y organización</h3><p>Nos ocupamos de todo: compras, armado y limpieza. Ustedes solo disfrutan.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>A bordo</h2>
+    <div class="gal" id="gal">
+      <figure><img src="proa-pan.jpg" alt="Proa del yate navegando hacia el Pan de Azúcar" loading="lazy"><figcaption>Saliendo hacia el Pan de Azúcar</figcaption></figure>
+      <figure><img src="proa-marina.jpg" alt="Proa con solarium en la Marina da Glória" loading="lazy"><figcaption>Proa con solarium, en la Marina da Glória</figcaption></figure>
+      <figure><img src="grupo-pan.jpg" alt="Grupo en la proa frente al Pan de Azúcar" loading="lazy"><figcaption>Fiesta en la proa frente al Pan de Azúcar</figcaption></figure>
+      <figure><img src="bano-mar.jpg" alt="Grupo bañándose en el mar junto al yate" loading="lazy"><figcaption>Parada para bañarse en el mar</figcaption></figure>
+      <figure><img src="bano-mar-2.jpg" alt="Gente en el agua con flotador junto a la popa" loading="lazy"><figcaption>Al agua desde la popa</figcaption></figure>
+      <figure><img src="flybridge.jpg" alt="Flybridge con vista a la ciudad" loading="lazy"><figcaption>Flybridge con vista al Centro</figcaption></figure>
+      <figure><img src="hero.jpg" alt="El yate en la marina" loading="lazy"><figcaption>El Geri Baile en la marina</figcaption></figure>
+    </div>
+    <div class="gnav"><button type="button" id="prev" aria-label="Foto anterior">‹</button><button type="button" id="next" aria-label="Foto siguiente">›</button></div>
+  </div>
+</section>
+
+<section class="band opts" id="opciones">
+  <div class="wrap">
+    <h2>Valor del paseo</h2>
+    <div class="ogrid">
+      <article class="op">
+        <span class="tag">Paquete completo para el grupo</span>
+        <h3>Yate + open bar + open food</h3>
+        <ul>
+          <li>Yate privado 5 h (14:00 a 19:00)</li>
+          <li>Churrasco a bordo</li>
+          <li>Open food y open bar</li>
+          <li>Bartender de caipirinhas</li>
+          <li>Limpieza y organización</li>
+        </ul>
+        <div class="prices">
+          <div class="pr"><span>Hasta 20 personas</span><div><b>R$ 10.400</b><small>Dividido entre 15: R$ 694 c/u</small></div></div>
+          <div class="pr"><span>Hasta 25 personas</span><div><b>R$ 11.900</b><small>Dividido entre 15: R$ 794 c/u</small></div></div>
+        </div>
+      </article>
+    </div>
+    <p class="note">El valor es por el paquete completo del grupo. Dividido entre 15 personas queda en R$ 694 (hasta 20 a bordo) o R$ 794 (hasta 25 a bordo) por persona.</p>
+  </div>
+</section>
+
+<section class="band cond">
+  <div class="wrap">
+    <h2>Condiciones</h2>
+    <ul>
+      <li>La reserva se confirma con el 50% del valor; el saldo se paga antes del embarque. Pix o tarjeta.</li>
+      <li>Capacidad máxima del yate: 35 personas, según su habilitación.</li>
+      <li>El paseo depende de las condiciones del mar y de la autorización de la Marinha. Si no se puede salir por el clima, reprogramamos la fecha.</li>
+      <li>Traer protector solar, traje de baño y una muda de ropa seca para la vuelta.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band cta">
+  <div class="wrap">
+    <h2>¿Reservamos el 8 de enero?</h2>
+    <p>Escribinos y dejamos el yate confirmado para tu grupo.</p>
+    <a class="wa" href="https://wa.me/5521973236999?text=Hola%20Rio%20IA%2C%20quiero%20reservar%20el%20yate%20del%208%20de%20enero" target="_blank" rel="noopener">Rio IA · WhatsApp</a>
+  </div>
+</section>
+
+<footer class="band foot">
+  <img src="logo.png" alt="Rio IA">
+  <strong>Soluções, não problemas.</strong>
+  Tu mejor amigo en Río · rioiaturismo.com.br
+</footer>
+
+<script>
+{
+  const g=document.getElementById('gal');
+  const step=d=>{const f=g.querySelector('figure');const w=f?f.getBoundingClientRect().width+12:300;g.scrollBy({left:d*w,behavior:'smooth'})};
+  document.getElementById('prev').addEventListener('click',()=>step(-1));
+  document.getElementById('next').addEventListener('click',()=>step(1));
+  g.tabIndex=0;g.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+}
+</script>
+</body>
+</html>
