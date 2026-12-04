@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /qr-nuevo/
+
+Sitemap: https://rioiaturismo.com.br/sitemap.xml
