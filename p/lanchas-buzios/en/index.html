@@ -144,7 +144,7 @@ function card(b,i){
   <details><summary>${T.more}</summary><p>${esc(tx.d)}</p>${brd.length?`<p><b>${T.board}:</b> ${esc(brd.join(" · "))}</p>`:""}</details>
   <button class="go" type="button" data-b="${b.s}">${T.book}</button>
   <div class="form" data-form="${b.s}">
-   <label>${T.fDate}</label><input type="date" name="d" min="${new Date().toISOString().slice(0,10)}">
+   <label>${T.fDate}</label><input type="date" name="d" min="${new Date().toLocaleDateString("sv")}">
    <div class="row"><div><label>${T.fDur}</label><select name="h"><option value="4">${T.d4}</option>${b.p7?`<option value="7">${T.d7}</option>`:""}</select></div>
    <div><label>${T.fSlot}</label><select name="s"><option>${T.s1}</option><option>${T.s2}</option></select></div></div>
    <label>${T.fPpl}</label><input type="number" name="p" min="1" max="${n}" inputmode="numeric" placeholder="${fmt(T.upto,{n})}">
